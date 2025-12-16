@@ -9,53 +9,25 @@ import {
 } from '@/components/ui/dialog'
 import { openWhatsApp } from '@/lib/whatsapp'
 import { MessageCircle, ZoomIn } from 'lucide-react'
-
-const images = [
-  {
-    src: 'https://img.usecurling.com/p/600/600?q=custom%20t-shirt%20design',
-    alt: 'Camiseta Personalizada 1',
-  },
-  {
-    src: 'https://img.usecurling.com/p/600/600?q=custom%20mug%20gift',
-    alt: 'Caneca Personalizada 1',
-  },
-  {
-    src: 'https://img.usecurling.com/p/600/600?q=personalized%20gift%20kit',
-    alt: 'Kit Presente',
-  },
-  {
-    src: 'https://img.usecurling.com/p/600/600?q=event%20t-shirts',
-    alt: 'Camisetas de Evento',
-  },
-  {
-    src: 'https://img.usecurling.com/p/600/600?q=corporate%20mug',
-    alt: 'Caneca Corporativa',
-  },
-  {
-    src: 'https://img.usecurling.com/p/600/600?q=geek%20t-shirt',
-    alt: 'Camiseta Geek',
-  },
-]
+import { useContent } from '@/contexts/ContentContext'
 
 export function Gallery() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
+  const { content } = useContent()
+  const { gallery } = content
 
   return (
     <section id="galeria" className="section-padding bg-background">
       <div className="container-custom">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Veja alguns estilos e inspirações
+            {gallery.title}
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Aqui você encontra ideias de temas, combinações e modelos. Se você
-            não vir exatamente o que imaginou, melhor ainda: a Uniqee cria do
-            zero para você.
-          </p>
+          <p className="text-lg text-muted-foreground">{gallery.description}</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-12">
-          {images.map((img, index) => (
+          {gallery.images.map((img, index) => (
             <div
               key={index}
               className="group relative aspect-square overflow-hidden rounded-xl cursor-pointer shadow-subtle hover:shadow-medium transition-all"
@@ -85,7 +57,7 @@ export function Gallery() {
             }
           >
             <MessageCircle className="w-5 h-5 mr-2" />
-            Quero um assim (ou melhor)
+            {gallery.cta}
           </Button>
         </div>
       </div>

@@ -11,19 +11,13 @@ import {
 import { Menu, MessageCircle, BookOpen } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { openWhatsApp, CATALOG_URL } from '@/lib/whatsapp'
-
-const navItems = [
-  { label: 'Produtos', href: '#produtos' },
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'Galeria', href: '#galeria' },
-  { label: 'Depoimentos', href: '#depoimentos' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contato', href: '#contato' },
-]
+import { useContent } from '@/contexts/ContentContext'
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
+  const { content } = useContent()
+  const { header } = content
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,7 +49,6 @@ export function Header() {
       )}
     >
       <div className="container-custom h-full flex items-center justify-between">
-        {/* Logo */}
         <div
           className="font-bold text-2xl text-foreground cursor-pointer hover:scale-105 transition-transform text-primary"
           onClick={handleLogoClick}
@@ -63,9 +56,8 @@ export function Header() {
           Uniqee
         </div>
 
-        {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
-          {navItems.map((item) => (
+          {header.menu.map((item) => (
             <button
               key={item.label}
               onClick={() => scrollToSection(item.href)}
@@ -76,7 +68,6 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Desktop Actions */}
         <div className="hidden lg:flex items-center gap-4">
           <Button
             variant="ghost"
@@ -84,7 +75,7 @@ export function Header() {
             onClick={() => window.open(CATALOG_URL, '_blank')}
           >
             <BookOpen className="w-4 h-4 mr-2" />
-            Ver catálogo
+            {header.secondaryButton}
           </Button>
           <Button
             className="bg-primary hover:bg-primary/90 text-white shadow-md hover:shadow-lg transition-all"
@@ -95,11 +86,10 @@ export function Header() {
             }
           >
             <MessageCircle className="w-4 h-4 mr-2" />
-            Pedir orçamento no WhatsApp
+            {header.primaryButton}
           </Button>
         </div>
 
-        {/* Mobile Menu */}
         <div className="lg:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
@@ -118,7 +108,7 @@ export function Header() {
                 </SheetDescription>
               </SheetHeader>
               <nav className="flex flex-col gap-4">
-                {navItems.map((item) => (
+                {header.menu.map((item) => (
                   <button
                     key={item.label}
                     onClick={() => scrollToSection(item.href)}
@@ -145,7 +135,7 @@ export function Header() {
                     onClick={() => window.open(CATALOG_URL, '_blank')}
                   >
                     <BookOpen className="w-4 h-4 mr-2" />
-                    Ver catálogo
+                    {header.secondaryButton}
                   </Button>
                 </div>
               </nav>

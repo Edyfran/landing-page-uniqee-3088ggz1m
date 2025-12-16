@@ -1,7 +1,11 @@
-import { Facebook, Instagram, MessageCircle } from 'lucide-react'
+import { Instagram, MessageCircle } from 'lucide-react'
 import { openWhatsApp, INSTAGRAM_URL } from '@/lib/whatsapp'
+import { useContent } from '@/contexts/ContentContext'
 
 export function Footer() {
+  const { content } = useContent()
+  const { footer } = content
+
   return (
     <footer className="bg-white border-t border-border/40 py-12">
       <div className="container-custom">
@@ -11,8 +15,7 @@ export function Footer() {
               Uniqee Personalizados
             </h3>
             <p className="text-muted-foreground text-sm max-w-md">
-              Camisetas e canecas personalizadas para presentes, eventos e
-              empresas. Atendimento via WhatsApp e Instagram.
+              {footer.text}
             </p>
           </div>
 

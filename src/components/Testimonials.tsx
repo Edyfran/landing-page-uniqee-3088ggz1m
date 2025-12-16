@@ -7,36 +7,21 @@ import {
 } from '@/components/ui/carousel'
 import { Card, CardContent } from '@/components/ui/card'
 import { Star } from 'lucide-react'
-
-const testimonials = [
-  {
-    text: 'Amei o atendimento e a prévia ficou idêntica ao que eu imaginava. Chegou perfeito.',
-    author: 'Cliente Satisfeita',
-    rating: 5,
-  },
-  {
-    text: 'Fiz para presente e foi um sucesso. Qualidade ótima e entrega no prazo.',
-    author: 'Ricardo S.',
-    rating: 5,
-  },
-  {
-    text: 'Encomendei para evento e ficou tudo padronizado, bonito e bem feito.',
-    author: 'Organização Eventos',
-    rating: 5,
-  },
-]
+import { useContent } from '@/contexts/ContentContext'
 
 export function Testimonials() {
+  const { content } = useContent()
+  const { testimonials } = content
+
   return (
     <section id="depoimentos" className="section-padding bg-muted/30">
       <div className="container-custom">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Quem compra, recomenda
+            {testimonials.title}
           </h2>
           <p className="text-lg text-muted-foreground">
-            Nosso foco é fazer você se sentir seguro(a) desde o primeiro contato
-            até o produto final.
+            {testimonials.description}
           </p>
         </div>
 
@@ -49,7 +34,7 @@ export function Testimonials() {
             className="w-full"
           >
             <CarouselContent>
-              {testimonials.map((testimonial, index) => (
+              {testimonials.items.map((testimonial, index) => (
                 <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                   <div className="p-1">
                     <Card className="border-border/50 shadow-sm h-full">
