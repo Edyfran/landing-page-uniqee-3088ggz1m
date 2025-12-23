@@ -7,9 +7,10 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card'
-import { openWhatsApp } from '@/lib/whatsapp'
 import { Shirt, Coffee, Gift, Users, Building, Sparkles } from 'lucide-react'
 import { useContent } from '@/contexts/ContentContext'
+import { useLinks } from '@/hooks/use-links'
+import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 
 // Map string keys to components
 const iconMap: Record<string, any> = {
@@ -24,11 +25,16 @@ const iconMap: Record<string, any> = {
 export function ProductsSection() {
   const { content } = useContent()
   const { products } = content
+  const { openWhatsApp } = useLinks()
+  const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
 
   return (
-    <section id="produtos" className="section-padding bg-background">
+    <section id="produtos" className="section-padding bg-background" ref={sectionRef}>
       <div className="container-custom">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div 
+          className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ease-out
+            ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+        >
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             {products.title}
           </h2>
@@ -43,13 +49,18 @@ export function ProductsSection() {
             return (
               <Card
                 key={index}
-                className="group hover:shadow-medium transition-all duration-300 hover:-translate-y-1 border-border/60"
+                className={`group border-border/60 transition-all duration-500 ease-out
+                  hover:shadow-xl hover:-translate-y-2 hover:border-primary/30
+                  ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
+                style={{ transitionDelay: `${200 + index * 100}ms` }}
               >
                 <CardHeader>
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                    <Icon className="w-6 h-6 text-primary group-hover:text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 
+                    group-hover:bg-primary group-hover:scale-110 
+                    transition-all duration-300">
+                    <Icon className="w-6 h-6 text-primary group-hover:text-white transition-colors" />
                   </div>
-                  <CardTitle className="text-xl group-hover:text-primary transition-colors">
+                  <CardTitle className="text-xl group-hover:text-primary transition-colors duration-300">
                     {product.title}
                   </CardTitle>
                 </CardHeader>
@@ -60,7 +71,10 @@ export function ProductsSection() {
                 </CardContent>
                 <CardFooter>
                   <Button
-                    className="w-full bg-primary/10 text-primary hover:bg-primary hover:text-white font-semibold"
+                    className="w-full bg-primary/10 text-primary 
+                      hover:bg-primary hover:text-white hover:scale-[1.02]
+                      active:scale-[0.98]
+                      font-semibold transition-all duration-300"
                     onClick={() => openWhatsApp(product.message)}
                   >
                     {product.action}

@@ -10,14 +10,13 @@ import {
 } from '@/components/ui/sheet'
 import { Menu, MessageCircle, BookOpen } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { openWhatsApp, CATALOG_URL } from '@/lib/whatsapp'
 import { useContent } from '@/contexts/ContentContext'
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const { content } = useContent()
-  const { header } = content
+  const { header, branding, links } = content
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,6 +38,19 @@ export function Header() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const openWhatsApp = (message?: string) => {
+    const msg = message || links.whatsappDefaultMessage
+    const encodedMessage = encodeURIComponent(msg)
+    const url = `https://wa.me/${links.whatsappNumber}?text=${encodedMessage}`
+    window.open(url, '_blank')
+  }
+
+  const openCatalog = () => {
+    if (links.catalogUrl) {
+      window.open(links.catalogUrl, '_blank')
+    }
+  }
+
   return (
     <header
       className={cn(
@@ -50,10 +62,20 @@ export function Header() {
     >
       <div className="container-custom h-full flex items-center justify-between">
         <div
-          className="font-bold text-2xl text-foreground cursor-pointer hover:scale-105 transition-transform text-primary"
+          className="cursor-pointer hover:scale-105 transition-transform flex items-center gap-3"
           onClick={handleLogoClick}
         >
-          Uniqee
+          {branding.logo ? (
+            <img
+              src={branding.logo}
+              alt={branding.siteName}
+              className="h-10 w-auto object-contain"
+            />
+          ) : (
+            <span className="font-bold text-2xl text-primary">
+              {branding.siteName}
+            </span>
+          )}
         </div>
 
         <nav className="hidden lg:flex items-center gap-8">
@@ -69,21 +91,19 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-4">
-          <Button
-            variant="ghost"
-            className="text-foreground hover:text-primary hover:bg-primary/10"
-            onClick={() => window.open(CATALOG_URL, '_blank')}
-          >
-            <BookOpen className="w-4 h-4 mr-2" />
-            {header.secondaryButton}
-          </Button>
+          {links.catalogUrl && (
+            <Button
+              variant="ghost"
+              className="text-foreground hover:text-primary hover:bg-primary/10"
+              onClick={openCatalog}
+            >
+              <BookOpen className="w-4 h-4 mr-2" />
+              {header.secondaryButton}
+            </Button>
+          )}
           <Button
             className="bg-primary hover:bg-primary/90 text-white shadow-md hover:shadow-lg transition-all"
-            onClick={() =>
-              openWhatsApp(
-                'Olá! Gostaria de pedir um orçamento para personalização.',
-              )
-            }
+            onClick={() => openWhatsApp()}
           >
             <MessageCircle className="w-4 h-4 mr-2" />
             {header.primaryButton}
@@ -100,12 +120,18 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <SheetHeader className="text-left mb-8">
-                <SheetTitle className="text-2xl font-bold text-primary">
-                  Uniqee
-                </SheetTitle>
-                <SheetDescription>
-                  Personalizados com identidade.
-                </SheetDescription>
+                {branding.logo ? (
+                  <img
+                    src={branding.logo}
+                    alt={branding.siteName}
+                    className="h-10 w-auto object-contain mb-2"
+                  />
+                ) : (
+                  <SheetTitle className="text-2xl font-bold text-primary">
+                    {branding.siteName}
+                  </SheetTitle>
+                )}
+                <SheetDescription>{branding.tagline}</SheetDescription>
               </SheetHeader>
               <nav className="flex flex-col gap-4">
                 {header.menu.map((item) => (
@@ -120,23 +146,21 @@ export function Header() {
                 <div className="mt-8 flex flex-col gap-4">
                   <Button
                     className="w-full bg-primary hover:bg-primary/90 text-white"
-                    onClick={() =>
-                      openWhatsApp(
-                        'Olá! Gostaria de pedir um orçamento para personalização.',
-                      )
-                    }
+                    onClick={() => openWhatsApp()}
                   >
                     <MessageCircle className="w-4 h-4 mr-2" />
                     WhatsApp
                   </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full"
-                    onClick={() => window.open(CATALOG_URL, '_blank')}
-                  >
-                    <BookOpen className="w-4 h-4 mr-2" />
-                    {header.secondaryButton}
-                  </Button>
+                  {links.catalogUrl && (
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      onClick={openCatalog}
+                    >
+                      <BookOpen className="w-4 h-4 mr-2" />
+                      {header.secondaryButton}
+                    </Button>
+                  )}
                 </div>
               </nav>
             </SheetContent>

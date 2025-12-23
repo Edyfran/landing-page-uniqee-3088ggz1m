@@ -1,24 +1,83 @@
-import {
-  Shirt,
-  Coffee,
-  Gift,
-  Users,
-  Building,
-  Sparkles,
-  Heart,
-  Briefcase,
-  Gamepad2,
-  MessageSquare,
-  Lightbulb,
-  CheckSquare,
-  PackageCheck,
-} from 'lucide-react'
-
 // Helper to serialize icons for storage (we'll map them back in component)
 // For simplicity in this specific "no-backend" task, we will keep icon keys as strings
 // and map them in the components.
 
 export const defaultContent = {
+  // Branding & Identity
+  branding: {
+    siteName: 'Uniqee',
+    tagline: 'Personalizados com identidade.',
+    logo: '', // URL or base64 of logo image
+    favicon: '', // URL or base64 of favicon
+  },
+  // SEO Settings
+  seo: {
+    title: 'Uniqee - Camisetas e Canecas Personalizadas',
+    description:
+      'Camisetas e canecas personalizadas para presentes, eventos e empresas. Atendimento rápido, arte aprovada antes de produzir e resultado com acabamento profissional.',
+    keywords:
+      'camisetas personalizadas, canecas personalizadas, presentes personalizados, brindes corporativos, personalização, eventos, uniformes',
+    ogTitle: 'Uniqee - Personalizados com Identidade',
+    ogDescription:
+      'Crie camisetas e canecas únicas para presentear, marcar eventos ou fortalecer sua marca.',
+    ogImage: '/og-image.png',
+    siteUrl: 'https://uniqee.com.br',
+    twitterHandle: '',
+  },
+  // Contact & Social Links
+  links: {
+    whatsappNumber: '5511999999999',
+    whatsappDefaultMessage: 'Olá! Gostaria de pedir um orçamento para personalização.',
+    instagramUrl: 'https://instagram.com/uniqee',
+    instagramHandle: '@uniqee',
+    catalogUrl: 'https://example.com/catalogo.pdf',
+    email: '',
+  },
+  // Floating WhatsApp Button
+  floatingWhatsApp: {
+    enabled: true,
+    position: 'right' as 'left' | 'right',
+    showAfterScroll: 100, // pixels
+    message: 'Olá! Vi o site e gostaria de saber mais.',
+    tooltipText: 'Precisa de ajuda? Fale conosco!',
+    showTooltipAfter: 3000, // milliseconds
+  },
+  // Social Proof / Statistics
+  socialProof: {
+    enabled: true,
+    title: '',
+    style: 'gradient' as 'gradient' | 'dark' | 'light',
+    items: [
+      {
+        icon: 'Users',
+        value: 500,
+        suffix: '+',
+        prefix: '',
+        label: 'Clientes Satisfeitos',
+      },
+      {
+        icon: 'Package',
+        value: 2000,
+        suffix: '+',
+        prefix: '',
+        label: 'Produtos Entregues',
+      },
+      {
+        icon: 'Star',
+        value: 5,
+        suffix: '⭐',
+        prefix: '',
+        label: 'Avaliação Média',
+      },
+      {
+        icon: 'Clock',
+        value: 48,
+        suffix: 'h',
+        prefix: '',
+        label: 'Prazo Médio',
+      },
+    ],
+  },
   header: {
     menu: [
       { label: 'Produtos', href: '#produtos' },
@@ -282,11 +341,30 @@ export const defaultContent = {
       '✨ Atendimento rápido. Prévia para aprovação. Personalização com identidade.',
   },
   footer: {
-    text: 'Uniqee Personalizados — Camisetas e canecas personalizadas para presentes, eventos e empresas. Atendimento via WhatsApp e Instagram.',
+    text: 'Camisetas e canecas personalizadas para presentes, eventos e empresas. Atendimento via WhatsApp e Instagram.',
+    copyright: '© {year} {siteName}. Todos os direitos reservados.',
+    showSocialLinks: true,
   },
   theme: {
+    // Main colors
     primary: '0 100% 71%',
     secondary: '176 57% 55%',
+    // Background & Text
+    background: '210 17% 98%',
+    foreground: '210 10% 23%',
+    // Muted/Subtle colors
+    muted: '210 16% 93%',
+    mutedForeground: '208 7% 46%',
+    // Card colors
+    card: '0 0% 100%',
+    cardForeground: '210 10% 23%',
+    // Border & Input
+    border: '214.3 31.8% 91.4%',
+    // Typography
+    fontFamily: 'Inter',
+    fontFamilyHeading: 'Inter',
+    // Border radius
+    borderRadius: '0.5rem',
   },
 }
 

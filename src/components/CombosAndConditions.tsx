@@ -1,13 +1,14 @@
 import { Button } from '@/components/ui/button'
-import { openWhatsApp } from '@/lib/whatsapp'
 import { Package, Users, Building2, ChevronRight } from 'lucide-react'
 import { useContent } from '@/contexts/ContentContext'
+import { useLinks } from '@/hooks/use-links'
 
 const icons = [Package, Users, Building2]
 
 export function CombosAndConditions() {
   const { content } = useContent()
   const { combos } = content
+  const { openWhatsApp } = useLinks()
 
   return (
     <section className="section-padding bg-gradient-to-r from-primary/90 to-primary text-white">

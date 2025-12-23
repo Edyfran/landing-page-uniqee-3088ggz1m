@@ -7,14 +7,15 @@ import {
   DialogDescription,
   DialogClose,
 } from '@/components/ui/dialog'
-import { openWhatsApp } from '@/lib/whatsapp'
 import { MessageCircle, ZoomIn } from 'lucide-react'
 import { useContent } from '@/contexts/ContentContext'
+import { useLinks } from '@/hooks/use-links'
 
 export function Gallery() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const { content } = useContent()
   const { gallery } = content
+  const { openWhatsApp } = useLinks()
 
   return (
     <section id="galeria" className="section-padding bg-background">
